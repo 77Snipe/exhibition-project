@@ -1,8 +1,6 @@
 -- this is a demo version rather than a full script.
-full script will be added soon
 
-
-local ExecutorSupported = {
+local executor = {
 	["wave"]      = true,
 	["volt"]      = true,
 	["potassium"] = true,
@@ -67,7 +65,7 @@ end
 
 local lower = raw:lower()
 local found = false
-for key in pairs(ExecutorSupported) do
+for key in pairs(executor) do
 	if lower:find(key, 1, true) then
 		found = true
 		break
