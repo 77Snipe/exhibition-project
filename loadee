@@ -1,0 +1,82 @@
+-- low level executor won't support my script
+until i make one
+
+
+local ExecutorSupported = {
+	["wave"]      = true,
+	["volt"]      = true,
+	["potassium"] = true,
+	["solara"]    = true,
+	["xeno"]      = true,
+	["delta"]     = true,
+	["madium"]    = true,
+	["real"]      = true,
+	["volcano"]   = true,
+	["athena"]    = true,
+	["velocity"]  = true,
+	["sirhurt"]   = true,
+	["synapse z"] = true,
+	["lucid"]     = true,
+	["lynx"]      = true,
+	["isaeva"]    = true,
+	["serotonin"] = true,
+	["macsploit"] = true,
+	["opiumware"] = true,
+	["matcha"]    = true,
+	["lumen"]     = true,
+	["madius"]    = true,
+	["matrix hub"]= true,
+	["axis"]      = true,
+	["photon"]    = true,
+	["dx9ware"]   = true,
+	["severe"]    = true,
+	["focus"]     = true,
+}
+
+local function getexec()
+	if identifyexecutor then
+		local name, _ = identifyexecutor()
+		if type(name) == "string" and #name > 0 then
+			return name
+		end
+	end
+	if getexecutorname then
+		local name = getexecutorname()
+		if type(name) == "string" and #name > 0 then
+			return name
+		end
+	end
+	return nil
+end
+
+local raw = getexec()
+
+if not raw then
+	if setclipboard then
+		pcall(setclipboard, "https://discord.gg/874jzDyPA")
+	end
+	game:GetService("StarterGui"):SetCore("SendNotification", {
+		Title = "Not supported",
+		Text = "We couldn't detect your executor. report this problem to our discord .",
+		Duration = 6,
+	})
+	return
+end
+
+local lower = raw:lower()
+local found = false
+for key in pairs(ExecutorSupported) do
+	if lower:find(key, 1, true) then
+		found = true
+		break
+	end
+end
+
+if not found then
+	game:GetService("StarterGui"):SetCore("SendNotification", {
+		Title = "oops!",
+		Text = raw .. " isn't supported. Try using other executor.",
+		Duration = 6,
+	})
+	return
+end
