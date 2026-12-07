@@ -31,8 +31,8 @@ local ExecutorSupported = {
 	["dx9ware"]   = true,
 	["severe"]    = true,
 	["focus"]     = true,
-    ["Nectar"]    = true,
-    ["Kawaii"]    = true,
+    ["nectar"]    = true,
+    ["kawaii"]    = true,
 }
 
 local function getexec()
