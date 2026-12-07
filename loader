@@ -25,12 +25,14 @@ local ExecutorSupported = {
 	["matcha"]    = true,
 	["lumen"]     = true,
 	["madius"]    = true,
-	["matrix hub"]= true,
+   ["matrix hub"] = true,
 	["axis"]      = true,
 	["photon"]    = true,
 	["dx9ware"]   = true,
 	["severe"]    = true,
 	["focus"]     = true,
+    ["Nectar"]    = true,
+    ["Kawaii"]    = true,
 }
 
 local function getexec()
