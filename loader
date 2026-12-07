@@ -1,5 +1,5 @@
--- low level executor won't support my script
-until i make one
+-- this is a demo version rather than a full script.
+full script will be added soon
 
 
 local ExecutorSupported = {
