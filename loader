@@ -1,4 +1,4 @@
--- this is a demo version rather than a full script.
+-- this is a demo version rather than a full version 
 
 local executor = {
 	["wave"]      = true,
