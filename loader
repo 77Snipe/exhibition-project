@@ -1,41 +1,37 @@
--- this is a demo version rather than a full version 
+-- demo version
 
-local executor = {
-	["wave"]      = true,
-	["volt"]      = true,
-	["potassium"] = true,
-	["solara"]    = true,
-	["xeno"]      = true,
-	["delta"]     = true,
-	["madium"]    = true,
-	["real"]      = true,
-	["volcano"]   = true,
-	["athena"]    = true,
-	["velocity"]  = true,
-	["sirhurt"]   = true,
-	["synapse z"] = true,
-	["lucid"]     = true,
-	["lynx"]      = true,
-	["isaeva"]    = true,
-	["serotonin"] = true,
-	["macsploit"] = true,
-	["opiumware"] = true,
-	["matcha"]    = true,
-	["lumen"]     = true,
-	["madius"]    = true,
-   ["matrix hub"] = true,
-	["axis"]      = true,
-	["photon"]    = true,
-	["dx9ware"]   = true,
-	["severe"]    = true,
-	["focus"]     = true,
-    ["nectar"]    = true,
-    ["kawaii"]    = true,
+local supported = {
+	["wave"]       = true,
+	["volt"]       = true,
+	["potassium"]  = true,
+	["real"]       = true,
+	["madium"]     = true,
+	["volcano"]    = true,
+	["athena"]     = true,
+	["velocity"]   = true,
+	["sirhurt"]    = true,
+	["lynx"]       = true,
+	["isaeva"]     = true,
+	["macsploit"]  = true,
+	["lucid"]      = true,
+	["delta"]      = true,
+	["synapse z"]  = true,
+	["opiumware"]  = true,
+	["serotonin"]  = true,
+	["matcha"]     = true,
+	["lumen"]      = true,
+	["madius"]     = true,
+	["matrix hub"] = true,
+	["axis"]       = true,
+	["photon"]     = true,
+	["dx9ware"]    = true,
+	["severe"]     = true,
+	["focus"]      = true,
 }
 
 local function getexec()
 	if identifyexecutor then
-		local name, _ = identifyexecutor()
+		local name = identifyexecutor()
 		if type(name) == "string" and #name > 0 then
 			return name
 		end
@@ -50,33 +46,38 @@ local function getexec()
 end
 
 local raw = getexec()
+local gui  = game:GetService("StarterGui")
 
 if not raw then
-	if setclipboard then
-		pcall(setclipboard, "https://discord.gg/874jzDyPA")
-	end
-	game:GetService("StarterGui"):SetCore("SendNotification", {
-		Title = "Not supported",
-		Text = "We couldn't detect your executor. report this problem to our discord .",
-		Duration = 6,
+	pcall(function()
+		if setclipboard then
+			setclipboard("https://discord.gg/874jzDyPA")
+		end
+	end)
+	gui:SetCore("SendNotification", {
+		Title = "Couldn't detect executor",
+		Text  = "We weren't able to identify your executor. Join our Discord for help — link copied to clipboard.",
+		Duration = 7,
 	})
 	return
 end
 
-local lower = raw:lower()
 local found = false
-for key in pairs(executor) do
-	if lower:find(key, 1, true) then
+local lower = raw:lower()
+for key in pairs(supported) do
+	if type(key) == "string" and lower:find(key, 1, true) then
 		found = true
 		break
 	end
 end
 
 if not found then
-	game:GetService("StarterGui"):SetCore("SendNotification", {
-		Title = "oops!",
-		Text = raw .. " isn't supported. Try using other executor.",
+	gui:SetCore("SendNotification", {
+		Title = "Executor not supported",
+		Text  = raw .. " isn't supported right now. Try switching to a different executor.",
 		Duration = 6,
 	})
 	return
 end
+
+-- your script below
