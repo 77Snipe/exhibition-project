@@ -21,7 +21,6 @@ local supported = {
 	["matcha"]     = true,
 	["lumen"]      = true,
 	["madius"]     = true,
-	["matrix hub"] = true,
 	["axis"]       = true,
 	["photon"]     = true,
 	["dx9ware"]    = true,
